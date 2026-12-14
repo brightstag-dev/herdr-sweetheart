@@ -1,0 +1,10 @@
+# Written by `herdr-app check` and editors, not part of the layout
+gpui-kit.d.ts
+herdr.d.ts
+jsconfig.json
+# Personal: characters, agents' log paths, pasted images, usage numbers and Jira settings
+.cast/
+.cache/
+usage-cache.json
+usage-config.json
+*.bak

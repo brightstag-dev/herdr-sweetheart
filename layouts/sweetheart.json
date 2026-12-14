@@ -1,0 +1,640 @@
+{
+  "id": "root",
+  "options": {
+    "new_agent": {
+      "kind": "choice",
+      "label": "New agent",
+      "description": "What the + on each space's face card starts. Right-click the + for every choice.",
+      "default": "claude",
+      "choices": [
+        {
+          "value": "claude",
+          "label": "Claude Code"
+        },
+        {
+          "value": "codex",
+          "label": "Codex"
+        },
+        {
+          "value": "menu",
+          "label": "Ask each time"
+        }
+      ]
+    },
+    "default_model": {
+      "kind": "choice",
+      "label": "Default model",
+      "description": "The model new Claude Code agents start on here (New date, a face card's +, the new-agent menu). The ▾ buttons by the hearts change it for one agent.",
+      "default": "auto",
+      "choices": [
+        {
+          "value": "auto",
+          "label": "Claude Code's own"
+        },
+        {
+          "value": "fable",
+          "label": "Fable"
+        },
+        {
+          "value": "opus",
+          "label": "Opus"
+        },
+        {
+          "value": "sonnet",
+          "label": "Sonnet"
+        },
+        {
+          "value": "haiku",
+          "label": "Haiku"
+        }
+      ]
+    },
+    "default_effort": {
+      "kind": "choice",
+      "label": "Default effort",
+      "description": "The effort new Claude Code agents start with here.",
+      "default": "auto",
+      "choices": [
+        {
+          "value": "auto",
+          "label": "Claude Code's own"
+        },
+        {
+          "value": "low",
+          "label": "Low"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "high",
+          "label": "High"
+        },
+        {
+          "value": "xhigh",
+          "label": "Extra high"
+        },
+        {
+          "value": "max",
+          "label": "Max"
+        }
+      ]
+    },
+    "box_size": {
+      "kind": "choice",
+      "label": "Chat box",
+      "description": "Default is shorter and wider, showing more of the room above the box, and keeps the phone's room on its right. Mid-size is taller and narrower.",
+      "default": "wide",
+      "choices": [
+        {
+          "value": "wide",
+          "label": "Default"
+        },
+        {
+          "value": "standard",
+          "label": "Mid-size"
+        }
+      ],
+      "set": {
+        "wide": {
+          "scene": {
+            "size": {
+              "weight": 1.35
+            }
+          },
+          "box-col": {
+            "max": 1500
+          }
+        }
+      }
+    },
+    "sidebar_button": {
+      "kind": "choice",
+      "label": "Sidebar button",
+      "description": "What clicking the sidebar button does.",
+      "default": "rail",
+      "choices": [
+        {
+          "value": "rail",
+          "label": "Fold to rail"
+        },
+        {
+          "value": "hide",
+          "label": "Hide"
+        }
+      ]
+    },
+    "space_marks": {
+      "kind": "choice",
+      "label": "Space marks",
+      "description": "How spaces are marked in the sidebar.",
+      "default": "color",
+      "choices": [
+        {
+          "value": "color",
+          "label": "Color"
+        },
+        {
+          "value": "letter",
+          "label": "Letter"
+        }
+      ]
+    },
+    "helpers": {
+      "kind": "choice",
+      "label": "Helpers",
+      "description": "How an agent's helpers start in the agents list. Your own folds are kept.",
+      "default": "show",
+      "choices": [
+        {
+          "value": "show",
+          "label": "Show"
+        },
+        {
+          "value": "folded",
+          "label": "Folded"
+        }
+      ]
+    }
+  },
+  "type": "row",
+  "children": [
+    {
+      "id": "sidebar",
+      "type": "column",
+      "children": [
+        {
+          "id": "sidebar-top",
+          "type": "block",
+          "content": {
+            "mod": "chat-side",
+            "props": {
+              "part": "top",
+              "sweet": true
+            }
+          },
+          "size": {
+            "px": 46
+          },
+          "window_drag": true
+        },
+        {
+          "id": "sidebar-lists",
+          "type": "column",
+          "children": [
+            {
+              "id": "spaces",
+              "type": "block",
+              "content": {
+                "mod": "chat-side",
+                "props": {
+                  "part": "spaces",
+                  "sweet": true
+                }
+              },
+              "size": {
+                "weight": 1
+              },
+              "min": 90
+            }
+          ],
+          "divider": {
+            "width": 1,
+            "color": "border",
+            "hover": "accent",
+            "active": "accent"
+          }
+        },
+        {
+          "id": "sidebar-footer",
+          "type": "block",
+          "content": {
+            "mod": "chat-side",
+            "props": {
+              "part": "foot",
+              "sweet": true
+            }
+          },
+          "size": {
+            "px": 57
+          }
+        }
+      ],
+      "size": {
+        "px": 268
+      },
+      "min": 44,
+      "max": 480,
+      "background": "#00000000",
+      "resizable": false
+    },
+    {
+      "id": "work",
+      "type": "row",
+      "children": [
+        {
+          "id": "work-main",
+          "type": "column",
+          "children": [
+            {
+              "id": "top-strip",
+              "type": "row",
+              "children": [
+                {
+                  "id": "faces",
+                  "type": "block",
+                  "content": {
+                    "mod": "date-sim",
+                    "props": {
+                      "part": "faces"
+                    }
+                  },
+                  "size": {
+                    "weight": 1
+                  },
+                  "background": "#00000000",
+                  "window_drag": true
+                },
+                {
+                  "id": "tabs",
+                  "type": "block",
+                  "content": {
+                    "mod": "chat-tabs",
+                    "props": {
+                      "tabs": false,
+                      "sweet": true,
+                      "cast": true
+                    }
+                  },
+                  "size": {
+                    "px": 500
+                  },
+                  "background": "#00000000",
+                  "window_drag": true
+                }
+              ],
+              "size": {
+                "px": 136
+              },
+              "resizable": false
+            },
+            {
+              "id": "work-body",
+              "type": "row",
+              "children": [
+                {
+                  "id": "vn",
+                  "type": "column",
+                  "children": [
+                    {
+                      "id": "scene",
+                      "type": "block",
+                      "content": {
+                        "mod": "date-sim",
+                        "props": {
+                          "part": "scene"
+                        }
+                      },
+                      "size": {
+                        "weight": 0.8199999928474426
+                      }
+                    },
+                    {
+                      "id": "box-row",
+                      "type": "row",
+                      "children": [
+                        {
+                          "id": "box-left",
+                          "type": "row",
+                          "children": [],
+                          "size": {
+                            "px": 128
+                          }
+                        },
+                        {
+                          "id": "box-col",
+                          "type": "column",
+                          "children": [
+                            {
+                              "id": "nameplate",
+                              "type": "block",
+                              "content": {
+                                "mod": "date-sim",
+                                "props": {
+                                  "part": "nameplate"
+                                }
+                              },
+                              "size": {
+                                "px": 42
+                              }
+                            },
+                            {
+                              "id": "box",
+                              "type": "column",
+                              "children": [
+                                {
+                                  "id": "vn-view",
+                                  "type": "stack",
+                                  "children": [
+                                    {
+                                      "id": "dialogue",
+                                      "type": "block",
+                                      "content": {
+                                        "mod": "date-sim",
+                                        "props": {
+                                          "part": "dialogue"
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "id": "main",
+                                      "type": "block",
+                                      "content": {
+                                        "tab": "active",
+                                        "pane": {
+                                          "background": "#00000000",
+                                          "border": {
+                                            "width": 0,
+                                            "color": "#00000000"
+                                          },
+                                          "focus": {
+                                            "width": 0,
+                                            "color": "#00000000"
+                                          },
+                                          "focus_lone": false,
+                                          "veil": 0,
+                                          "gap": 0,
+                                          "lone": true
+                                        }
+                                      }
+                                    }
+                                  ],
+                                  "active": "dialogue",
+                                  "size": {
+                                    "weight": 1
+                                  }
+                                },
+                                {
+                                  "id": "attach",
+                                  "type": "block",
+                                  "content": {
+                                    "mod": "chat-attach",
+                                    "props": {
+                                      "sweet": true
+                                    }
+                                  },
+                                  "size": {
+                                    "px": 0
+                                  }
+                                },
+                                {
+                                  "id": "vn-menu",
+                                  "type": "block",
+                                  "content": {
+                                    "mod": "date-sim",
+                                    "props": {
+                                      "part": "menu"
+                                    }
+                                  },
+                                  "size": {
+                                    "px": 38
+                                  }
+                                }
+                              ],
+                              "size": {
+                                "weight": 1
+                              },
+                              "background": "#a94283f2",
+                              "border": {
+                                "width": 3,
+                                "color": "#ffd6f0"
+                              },
+                              "radius": 16,
+                              "padding": [
+                                6,
+                                8
+                              ],
+                              "resizable": false
+                            }
+                          ],
+                          "size": {
+                            "weight": 7
+                          },
+                          "max": 1180,
+                          "resizable": false
+                        },
+                        {
+                          "id": "box-right",
+                          "type": "column",
+                          "children": [
+                            {
+                              "id": "phone",
+                              "type": "block",
+                              "content": {
+                                "mod": "date-sim",
+                                "props": {
+                                  "part": "phone"
+                                }
+                              },
+                              "size": {
+                                "weight": 1
+                              }
+                            }
+                          ],
+                          "size": {
+                            "px": 230
+                          }
+                        }
+                      ],
+                      "size": {
+                        "weight": 1
+                      },
+                      "resizable": false
+                    },
+                    {
+                      "id": "box-bottom",
+                      "type": "row",
+                      "children": [],
+                      "size": {
+                        "px": 22
+                      }
+                    }
+                  ],
+                  "resizable": false
+                }
+              ],
+              "resizable": false
+            }
+          ],
+          "size": {
+            "weight": 1
+          },
+          "resizable": false
+        },
+        {
+          "id": "panel",
+          "type": "column",
+          "children": [
+            {
+              "id": "panel-tabs",
+              "type": "block",
+              "content": {
+                "mod": "chat-tabs",
+                "props": {
+                  "tabs": false,
+                  "sweet": true,
+                  "cast": true
+                }
+              },
+              "size": {
+                "px": 46
+              },
+              "window_drag": true
+            },
+            {
+              "id": "panel-row",
+              "type": "row",
+              "children": [
+                {
+                  "id": "panel-col",
+                  "type": "column",
+                  "children": [
+                    {
+                      "id": "panel-top",
+                      "type": "row",
+                      "children": [],
+                      "size": {
+                        "px": 10
+                      }
+                    },
+                    {
+                      "id": "panel-card",
+                      "type": "column",
+                      "children": [
+                        {
+                          "id": "panel-body",
+                          "type": "stack",
+                          "children": [
+                            {
+                              "id": "files",
+                              "type": "block",
+                              "content": {
+                                "mod": "chat-files",
+                                "props": {
+                                  "bare": true,
+                                  "sweet": true
+                                }
+                              }
+                            },
+                            {
+                              "id": "changes",
+                              "type": "block",
+                              "content": {
+                                "mod": "chat-changes",
+                                "props": {
+                                  "bare": true,
+                                  "sweet": true
+                                }
+                              }
+                            },
+                            {
+                              "id": "usage",
+                              "type": "block",
+                              "content": {
+                                "mod": "usage",
+                                "props": {
+                                  "bare": true,
+                                  "sweet": true
+                                }
+                              }
+                            }
+                          ],
+                          "active": "usage"
+                        }
+                      ],
+                      "size": {
+                        "weight": 1
+                      },
+                      "background": "#fff7fb",
+                      "border": {
+                        "width": 3,
+                        "color": "#ffbde1"
+                      },
+                      "radius": 16,
+                      "padding": [
+                        0,
+                        0
+                      ],
+                      "resizable": false
+                    },
+                    {
+                      "id": "panel-bottom",
+                      "type": "row",
+                      "children": [],
+                      "size": {
+                        "px": 22
+                      }
+                    }
+                  ],
+                  "size": {
+                    "weight": 1
+                  },
+                  "resizable": false
+                },
+                {
+                  "id": "panel-right",
+                  "type": "row",
+                  "children": [],
+                  "size": {
+                    "px": 14
+                  }
+                }
+              ],
+              "size": {
+                "weight": 1
+              },
+              "resizable": false
+            }
+          ],
+          "size": {
+            "px": 480
+          },
+          "min": 300,
+          "max": 900,
+          "hidden": true
+        }
+      ],
+      "resizable": false
+    }
+  ],
+  "title": "Sweetheart",
+  "background": {
+    "image": "backgrounds/sweetheart/room.png",
+    "fit": "cover"
+  },
+  "theme": {
+    "light": "sweetheart",
+    "dark": "sweetheart"
+  },
+  "font": "Geist Mono",
+  "font_weight": 400,
+  "font_weight_bold": 600,
+  "terminal_line_height": 1.25,
+  "terminal_cell_width": 0.949999988079071,
+  "terminal_padding": [
+    22,
+    12
+  ],
+  "terminal_opacity": 0,
+  "titlebar": "none",
+  "traffic_lights": [
+    12,
+    16
+  ],
+  "terminal_menu": "chat-menu",
+  "link_handlers": [
+    "date-sim"
+  ],
+  "toast": "sweet-toast"
+}

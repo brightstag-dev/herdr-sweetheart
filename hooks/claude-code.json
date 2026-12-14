@@ -1,0 +1,13 @@
+{
+  "hooks": {
+    "SessionStart": [
+      { "hooks": [ { "type": "command", "command": "node \"$HOME/.config/herdr-app/mods/date-sim/hook/session.cjs\"", "timeout": 5 } ] }
+    ],
+    "UserPromptSubmit": [
+      { "hooks": [ { "type": "command", "command": "node \"$HOME/.config/herdr-app/mods/date-sim/hook/session.cjs\"", "timeout": 5 } ] }
+    ],
+    "PreToolUse": [
+      { "matcher": "AskUserQuestion", "hooks": [ { "type": "command", "command": "node \"$HOME/.config/herdr-app/mods/date-sim/hook/ask.cjs\"", "timeout": 5 } ] }
+    ]
+  }
+}

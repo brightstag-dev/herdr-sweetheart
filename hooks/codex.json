@@ -1,0 +1,10 @@
+{
+  "hooks": {
+    "SessionStart": [
+      { "hooks": [ { "type": "command", "command": "node \"<HOME>/.config/herdr-app/mods/date-sim/hook/session.cjs\"", "timeoutSec": 5 } ] }
+    ],
+    "UserPromptSubmit": [
+      { "hooks": [ { "type": "command", "command": "node \"<HOME>/.config/herdr-app/mods/date-sim/hook/session.cjs\"", "timeoutSec": 5 } ] }
+    ]
+  }
+}
