@@ -6,11 +6,10 @@ phone buzzes when someone replies, and hearts grow as you talk. It comes with a 
 characters from Doki Doki Literature Club and The Lord of the Rings, each with nine moods, and
 you can load your own characters.
 
-[![Sweetheart](preview.png)](media/sweetheart-sizzle.mp4)
+https://github.com/user-attachments/assets/5d092be7-ce14-45ef-8288-9211749c9b97
 
-**▶ [Watch the 30-second tour](media/sweetheart-sizzle.mp4)**: moods that follow each reply,
-choice bubbles, the phone, the side panels, the drawer, the plain terminal, and importing a
-character. The screenshot and video use the cast that comes with it.
+A 30-second tour, with the cast that comes with it: moods that follow each reply, choice
+bubbles, the phone, the side panels, the drawer, the plain terminal, and importing a character.
 
 ## Install
 
