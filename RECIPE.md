@@ -3,8 +3,9 @@
 A visual-novel look for Herdr. Each agent is a character standing in a sunlit pink classroom.
 The conversation shows as dialogue in a translucent rose box at the bottom, under a name tag.
 Faces along the top switch agents, a flip phone pops up when someone replies, and hearts grow
-the longer you talk. The art is original: five characters and the room. You can load your own
-characters from a folder.
+the longer you talk. The room and five fallback characters are original; the default cast is a
+folder of fan characters (Doki Doki Literature Club and The Lord of the Rings) shipped in
+`mods/date-sim/cast/`. You can load your own characters from a folder.
 
 ![Sweetheart](preview.png)
 
@@ -192,6 +193,9 @@ Both do nothing outside Herdr (no `$HC_TERMINAL_ID`), never print and always exi
 - **Cast folders:** each character is a folder holding `card.png` and `icon.png` (16:9,
   1672×941), optional `background.png`, and `card_<mood>.png`/`icon_<mood>.png` pairs. The
   built-in characters are 2:3 (600×900).
+- **Default cast:** `mods/date-sim/cast/` (DDLC/ and LOTR/). It is loaded while
+  `.cast/folder.txt` doesn't exist yet, and by "Restore default cast"; if the folder is missing,
+  both fall back to the five built-in characters without an error.
 - Questions with more than 9 options can't be answered from the choice card (they're typed as
   number keys).
 - The ids `panel`, `panel-body`, `tabs`, `panel-tabs`, `box-row`, `box-left`, `box-right`,

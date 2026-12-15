@@ -24,7 +24,7 @@ import { approvalKeys } from "./approval.js";
 import * as fsp from "fs/promises";
 import { tuneSpec, loadCodexModels, tuneLabel, isCurrentTune, scanTune, sendTune, rememberTune, tuneArgs, seenTune, setAutoMode, AUTO_KINDS } from "./tune.js";
 import { MODE_LABEL } from "./mode.js";
-import { agents, castOf, characters, characterFor, assign, addCharacter, updateCharacter, removeCharacter, line, hearts, where, castFolder, shownFolder, loadFolder, forgetFolder, trackLooks, lookOf, setLook, settleLook } from "./cast.js";
+import { agents, castOf, characters, characterFor, assign, addCharacter, updateCharacter, removeCharacter, line, hearts, where, castFolder, shippedFolder, shownFolder, loadFolder, forgetFolder, trackLooks, lookOf, setLook, settleLook } from "./cast.js";
 import { classify } from "./mood.js";
 
 const ROOM = "backgrounds/sweetheart/room.png";
@@ -749,7 +749,7 @@ export default class DateSim extends View {
         .child(btn("lb-close", "✕", () => closeOverlay(pr.overlay))));
   }
 
-  // Reads the cast folder in .cast/folder.txt again, if there is one.
+  // Reads the cast folder in .cast/folder.txt again, if there is one (the shipped cast before one is chosen).
   async rescan(loud) {
     const folder = await castFolder();
     if (!folder) { if (loud) notify({ title: "No cast folder", body: "Choose one in Cast > Load folder…", level: "info" }); return; }
@@ -757,7 +757,11 @@ export default class DateSim extends View {
       const warnings = await loadFolder(folder);
       if (warnings.length) notify({ title: "Some cast pictures were skipped", body: warnings.join("\n"), level: "warning" });
       else if (loud) notify({ title: "Cast folder read", body: folder, level: "info" });
-    } catch (e) { notify({ title: "Couldn't read the cast folder", body: String(e?.message ?? e), level: "error" }); }
+    } catch (e) {
+      // The shipped cast (the default) may be left out of a copy of this mod: the built-in five stay, quietly.
+      if (!loud && folder === shippedFolder()) return;
+      notify({ title: "Couldn't read the cast folder", body: String(e?.message ?? e), level: "error" });
+    }
   }
 
   // Files dropped anywhere in Sweetheart's window attach to the active agent's chat (2026-12-13,

@@ -11,7 +11,8 @@
 // Left out: each mod's dot-folders (.cast holds your characters and the paths of your agents'
 // logs, .cache holds pasted images), editor type files, and the Usage panel's own cache and
 // Jira settings. The layout's background is reset to the shipped room, because Sweetheart
-// writes the shown character's backdrop there.
+// writes the shown character's backdrop there. The shipped cast (mods/date-sim/cast, the default
+// characters) is kept as it is here unless the Herdr home has its own copy.
 const fs = require("fs"), path = require("path"), os = require("os");
 
 const HOME = path.resolve(process.argv[2] ?? process.env.HERDR_APP_HOME ?? path.join(os.homedir(), ".config", "herdr-app"));
@@ -33,6 +34,9 @@ function copyDir(from, to) {
   }
 }
 
+const CAST = path.join(OUT, "mods", "date-sim", "cast"), CAST_KEEP = path.join(OUT, ".cast-keep");
+const keepCast = fs.existsSync(CAST) && !fs.existsSync(path.join(HOME, "mods", "date-sim", "cast"));
+if (keepCast) { fs.rmSync(CAST_KEEP, { recursive: true, force: true }); fs.renameSync(CAST, CAST_KEEP); }
 for (const dir of ["layouts", "mods", "themes", "backgrounds"]) fs.rmSync(path.join(OUT, dir), { recursive: true, force: true });
 
 const layout = JSON.parse(fs.readFileSync(path.join(HOME, "layouts", "sweetheart.json"), "utf8"));
@@ -48,6 +52,7 @@ fs.writeFileSync(path.join(OUT, "layouts", "sweetheart.json"), JSON.stringify(la
 if (layout.preview) fs.copyFileSync(path.join(OUT, "preview.png"), path.join(OUT, "layouts", "sweetheart.png"));
 
 for (const m of MODS) copyDir(path.join(HOME, "mods", m), path.join(OUT, "mods", m));
+if (keepCast) fs.renameSync(CAST_KEEP, CAST);
 fs.mkdirSync(path.join(OUT, "themes"), { recursive: true });
 for (const t of THEMES) fs.copyFileSync(path.join(HOME, "themes", `${t}.json`), path.join(OUT, "themes", `${t}.json`));
 copyDir(path.join(HOME, "backgrounds", "sweetheart"), path.join(OUT, "backgrounds", "sweetheart"));

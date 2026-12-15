@@ -35,8 +35,13 @@ export const restoreDefaults = () => { write("date-sim.characters", DEFAULTS.map
 // it can be set from outside the app too; the scene reads it again on start and on
 // "date-sim.rescan" (palette: Sweetheart: Rescan cast folder).
 const folderFile = () => `${appHome()}/mods/date-sim/.cast/folder.txt`;
+// The cast that ships in this mod (cast/: the DDLC and LOTR characters) is the default: it is
+// the cast until another folder is chosen (no folder.txt yet) and what "Restore default cast"
+// brings back. A copy of the mod without that folder falls back to the five built-in characters.
+export const shippedFolder = () => `${appHome()}/mods/date-sim/cast`;
 export async function castFolder() {
-  return ((await readTextFile(folderFile()).catch(() => null)) ?? "").trim();
+  const saved = await readTextFile(folderFile()).catch(() => null);
+  return saved === null ? shippedFolder() : saved.trim();
 }
 async function setCastFolder(folder) {
   const old = await readTextFile(folderFile()).catch(() => null);
@@ -69,8 +74,8 @@ export async function loadFolder(folder) {
   return got.warnings;
 }
 export async function forgetFolder() {
-  await setCastFolder("");
-  restoreDefaults();
+  try { await loadFolder(shippedFolder()); }
+  catch { await setCastFolder(""); restoreDefaults(); }
 }
 
 // ---------- looks ----------

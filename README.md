@@ -2,14 +2,15 @@
 
 Your coding agents as visual-novel characters. Each agent stands in a sunlit classroom, and its
 conversation plays out as dialogue in a rose chat box. Faces along the top switch agents, a flip
-phone buzzes when someone replies, and hearts grow as you talk. The built-in art is original, and
+phone buzzes when someone replies, and hearts grow as you talk. It comes with a cast of fan
+characters from Doki Doki Literature Club and The Lord of the Rings, each with nine moods, and
 you can load your own characters.
 
 [![Sweetheart](preview.png)](media/sweetheart-sizzle.mp4)
 
 **▶ [Watch the 30-second tour](media/sweetheart-sizzle.mp4)**: moods that follow each reply,
 choice bubbles, the phone, the side panels, the drawer, the plain terminal, and importing a
-character. The screenshot and video use the characters in `cast/`.
+character. The screenshot and video use the cast that comes with it.
 
 ## Install
 
@@ -18,7 +19,9 @@ Ask the agent in your Herdr window:
 > Add the layout herdr.dev/layouts/brightstag-dev/sweetheart
 
 It follows Herdr's own steps: it reads the files, copies `layouts/`, `mods/`, `themes/` and
-`backgrounds/` into `~/.config/herdr-app`, checks each mod, and switches to the layout.
+`backgrounds/` into `~/.config/herdr-app`, checks each mod, and switches to the layout. The cast
+is in `mods/date-sim/cast/` (about 215 MB of pictures), so it is installed with the mods and
+loads the first time Sweetheart opens.
 
 By hand: copy those four folders into `~/.config/herdr-app`, keeping existing files, then run
 `herdr-app do layout.switch '{"name":"sweetheart"}'`. Ctrl+Shift+L switches back to your own
@@ -35,12 +38,13 @@ home folder. The hooks do nothing outside Herdr and never block a session.
 
 Open **♥ Cast**, then **Load folder…**. Each character is a folder holding `card.png` and
 `icon.png`, with an optional `background.png` and `card_<mood>.png` / `icon_<mood>.png` pairs
-for moods. All the images are the same 16:9 size. **Restore default cast** brings back the
-built-in five.
+for moods. All the images are the same 16:9 size.
 
-`cast/` holds the characters from the screenshot and video, fan versions of characters from
-Doki Doki Literature Club (`cast/DDLC`) and The Lord of the Rings (`cast/LOTR`), each with all
-nine moods. Load `cast`, or just one of those folders, with **Load folder…**.
+The default cast is `mods/date-sim/cast/`: fan versions of characters from Doki Doki Literature
+Club (`DDLC/`) and The Lord of the Rings (`LOTR/`), the ones in the screenshot and video. Another
+folder replaces it until you choose **Restore default cast**, which brings it back. To use only
+one of its two groups, load that folder. Without `mods/date-sim/cast/`, the default is five
+original characters drawn for Sweetheart.
 
 ### Make characters with the dating-sim skill
 
