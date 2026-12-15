@@ -6,12 +6,13 @@
 
 import { View, div, svg } from "gpui-kit";
 import { v_flex, h_flex } from "gpui-base";
-import { exec, theme, props, checking, setShared } from "herdr";
+import { exec, theme, props, checking, setShared, appHome } from "herdr";
 import { cardTheme, cardBackdrop, inCard, cardTag } from "./sweet-card.js";
 
 const POLL_MS = 5 * 60 * 1000;
 const TICK_MS = 60 * 1000;
-const HELPER = "require(require('path').join(require('os').homedir(), '.config', 'herdr-app', 'mods', 'usage', 'usage.js'))";
+// usage.js beside this file, in whichever Herdr home is running (HERDR_APP_HOME or the default).
+const helper = () => `require(${JSON.stringify(`${appHome()}/mods/usage/usage.js`)})`;
 
 const pctColor = (t, p) => (p >= 90 ? t.ansi1 : p >= 70 ? t.blocked : t.ansi2);
 
@@ -63,7 +64,7 @@ export default class Usage extends View {
     cx.notify();
     cx.spawn(async (cx) => {
       try {
-        const r = await exec("node", ["-e", HELPER, ...(force ? ["--force"] : [])], { timeout: 60000 });
+        const r = await exec("node", ["-e", helper(), ...(force ? ["--force"] : [])], { timeout: 60000 });
         if (r.code === 0) { this.data = JSON.parse(r.stdout); this.failure = null; }
         else this.failure = (r.stderr || `node exited ${r.code}`).trim().split("\n")[0];
       } catch (e) {
