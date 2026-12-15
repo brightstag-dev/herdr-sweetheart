@@ -5,7 +5,12 @@ conversation plays out as dialogue in a rose chat box. Faces along the top switc
 phone buzzes when someone replies, and hearts grow as you talk. All the art is original, and you
 can load your own characters.
 
-![Sweetheart](preview.png)
+[![Sweetheart](preview.png)](media/sweetheart-sizzle.mp4)
+
+**▶ [Watch the 30-second tour](media/sweetheart-sizzle.mp4)**: moods that follow each reply,
+choice bubbles, the phone, the side panels, the drawer, the plain terminal, and importing a
+character. The screenshot and video use a cast loaded from the author's own character folder;
+those characters aren't included.
 
 ## Install
 
