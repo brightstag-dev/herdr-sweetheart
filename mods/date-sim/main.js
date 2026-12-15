@@ -661,7 +661,8 @@ export default class DateSim extends View {
           if (c === "scrollinfo" && DIALOGUE.view) {
             const v = DIALOGUE.view, s = v.scroll, path = `${appHome()}/mods/date-sim/.cast/scroll-debug.json`;
             const info = { offset: s.offset().y, content: s.content_size().height, viewport: s.viewport_size().height,
-              visH: v.visH, vMin: v.vMin, topPad: v.topPad, pin: v.pin, atBottom: v.atBottom(), rows: v.kidH.length };
+              visH: v.visH, vMin: v.vMin, topPad: v.topPad, pin: v.pin, atBottom: v.atBottom(), rows: v.kidH.length,
+              agent: v.linesFor, lines: v.lines.length, past: pastBus.at, sending: v.sending.map(p => ({ agent: p.agent, text: p.text.slice(0, 60), at: p.at, failed: p.failed })) };
             const old = await readTextFile(path).catch(() => null);
             await writeTextFile(path, JSON.stringify(info, null, 1), old).catch(() => {});
           }
@@ -1763,8 +1764,14 @@ export default class DateSim extends View {
       // per image before your text), and only by a line logged since it was sent (or one with no
       // time), so an older line just like it doesn't take a new one's place. Before 2026-12-13
       // the match was exact, so a line sent with an image kept its bubble forever, below the replies.
+      // Since 2026-12-15 a logged line that contains the sent one counts too ("when when we…" for
+      // "when we…", words a view flip left in the prompt), and a bubble over a minute old goes
+      // once any line of yours has been logged since it was sent: before, a line logged a little
+      // differently kept its bubble under every reply until the mod restarted.
       const yours = items.filter(i => i.kind === "you").map(i => ({ text: looseText(i.text), at: Date.parse(i.at) || 0 }));
-      const logged = p => yours.some(y => y.text === looseText(p.text) && (!y.at || y.at >= p.at - 10000));
+      const since = (y, p) => !y.at || y.at >= p.at - 10000;
+      const logged = p => yours.some(y => since(y, p) && (y.text === looseText(p.text) || (looseText(p.text) && y.text.includes(looseText(p.text)))))
+        || (Date.now() - p.at > 60000 && yours.some(y => y.at >= p.at));
       this.sending = this.sending.filter(p => p.agent !== a.address || !logged(p));
       this.pin = true; // a new line: show it
       cx.notify();
@@ -2064,11 +2071,35 @@ export default class DateSim extends View {
         d.imagesOnly = true; d.pasteAt = 0; d.step = "enter";
         if (d.before !== null && !this.holds(d, d.before)) return this.delivered(d, "no image", cx);
       }
+      // Words left in the prompt that the line starts with: a view flip's handoff put them in the
+      // box but didn't get them out of the prompt ("probe not seen", "probe stuck", "left over"),
+      // so the paste went after them and the agent got the first word twice ("when when we…";
+      // 2026-12-15, at the person's request: the bubble then never matched the log and stayed
+      // under every reply). Keys take them out first (draft.js clearKeys: images stay). Checked
+      // before the late paste below, whose 16-character probe a long leftover would pass, so
+      // Enter would have sent only the leftover.
+      else if (!d.noEnter && (d.left = this.leftover(d))) d.step = "unprefix";
       // An earlier try of this very line already sits in the prompt (a late paste): just send it.
       else if (!d.noEnter && d.before !== null && this.holds(d, d.before)) { d.pasted = d.before; d.step = "enter"; }
     }
     const prompt = () => promptText(d.terminal, d.key);
     switch (d.step) {
+      case "unprefix": {
+        // Take the leftover words out (keys once, then wait for the prompt to let go of them, at
+        // most 3 rounds and 1.5 s), then paste the whole line as usual.
+        if (!d.unprefixAt) {
+          for (const k of clearKeys(d.left, d.key)) run("terminal.send_key", { keys: k, terminal: d.terminal });
+          d.unprefixAt = now; d.unprefixPasses = (d.unprefixPasses ?? 0) + 1;
+          return;
+        }
+        if (now - d.unprefixAt < 250) return;
+        const still = this.leftover(d);
+        if (still && d.unprefixPasses < 3 && now - d.at < 1500) { d.left = still; d.unprefixAt = 0; return; }
+        this.trail({ how: "unprefix", agent: d.terminal, left: d.left.text.slice(0, 60), passes: d.unprefixPasses, still: still?.text?.slice(0, 60) ?? null }, cx);
+        d.before = promptText(d.terminal, d.key);
+        d.at = now; d.step = "clip";
+        return;
+      }
       case "clip":
         cx.write_to_clipboard(d.text);
         d.tries++; d.at = now; d.step = "paste";
@@ -2124,6 +2155,15 @@ export default class DateSim extends View {
         return this.delivered(d, "enter not taken", cx);
       }
     }
+  }
+
+  // The draft in the prompt (draft.js readDraft) when it is the start of this delivery's line but
+  // not all of it: words left there that the line already has. null otherwise.
+  leftover(d) {
+    const r = promptRows(d.terminal, d.key), left = r ? readDraft(r.lines, r.cols) : null;
+    if (!left || !/\S/.test(left.text) || left.pasted || knownPlaceholder(left.text, d.key)) return null;
+    const line = squash(d.text), had = squash(left.text);
+    return had.length < line.length && line.startsWith(had) ? left : null;
   }
 
   // The prompt shows this delivery's line (or a paste placeholder: Claude Code's "[Pasted text #n
