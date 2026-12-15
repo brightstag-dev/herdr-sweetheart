@@ -9,14 +9,17 @@
 // read from the end of its newest session logs in ~/.codex/sessions. They are as of Codex's last
 // reply anywhere on this machine, so they can lag; reading them asks no service.
 //
-// Answers are kept in usage-cache.json next to this file, and a service is asked
+// Answers are kept in .cache/usage-cache.json beside this file, and a service is asked
 // at most every REFRESH_MS (any number of panels share it); --force asks now.
 // When a service fails, the last numbers are kept with the error beside them.
 const fs = require("fs");
 const os = require("os");
 const path = require("path");
 
-const CACHE = path.join(__dirname, "usage-cache.json");
+// In the hidden .cache folder, not beside this file: Herdr reloads a mod when a file in its folder
+// changes, and the reloaded panel ran this again, which wrote the cache again, so the panel
+// reloaded several times a second and flashed (2026-12-14).
+const CACHE = path.join(__dirname, ".cache", "usage-cache.json");
 const CREDENTIALS = path.join(os.homedir(), ".claude", ".credentials.json");
 const USAGE_URL = "https://api.anthropic.com/api/oauth/usage";
 const REFRESH_MS = 5 * 60 * 1000;
@@ -26,8 +29,11 @@ function readCache() {
   try { return JSON.parse(fs.readFileSync(CACHE, "utf8")); } catch { return {}; }
 }
 
-function writeCache(cache) {
+// Only when something changed (Codex is read on every run and is usually the same).
+function writeCache(cache, before) {
   try {
+    if (JSON.stringify(cache) === JSON.stringify(before)) return;
+    fs.mkdirSync(path.dirname(CACHE), { recursive: true });
     const tmp = `${CACHE}.${process.pid}`;
     fs.writeFileSync(tmp, JSON.stringify(cache));
     fs.renameSync(tmp, CACHE);
@@ -184,6 +190,6 @@ const due = (part) => force || !part || Date.now() - (part.tried_at ?? 0) >= REF
   if (due(cache.jira)) work.push(jira(cache.jira).then(r => (next.jira = r)));
   await Promise.all(work);
   next.codex = codex(); // local and cheap: read every time
-  writeCache(next);
+  writeCache(next, cache);
   process.stdout.write(JSON.stringify(next));
 })();

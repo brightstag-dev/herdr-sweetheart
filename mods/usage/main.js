@@ -1,6 +1,6 @@
 // Usage panel (beside Files and Changes): Claude's and Codex's usage limits and Jira
 // Automation's monthly allowance. The numbers come from usage.js in this folder
-// (run with node), which caches them in usage-cache.json and asks each service
+// (run with node), which caches them in .cache/usage-cache.json and asks each service
 // at most every 5 minutes; the refresh button asks now. Jira settings (allowance,
 // reset day, repos Jira dispatches to) are in usage-config.json.
 
