@@ -639,7 +639,8 @@ export default class DateSim extends View {
       // The cast folder is read again at start, so pictures added since then show up.
       cx.spawn(async cx => { await this.rescan(false); cx.notify(); });
       // The view is put right even when nothing redraws the scene (see VIEW_RETRY_MS).
-      cx.timer.every(VIEW_RETRY_MS, cx => { try { this.syncView(this.current().a, cx); } catch { /* next tick */ } });
+      // So is the chat box's centring, which a late resize can undo without redrawing the scene.
+      cx.timer.every(VIEW_RETRY_MS, cx => { try { this.syncView(this.current().a, cx); this.centerBox(); } catch { /* next tick */ } });
       // "date-sim.cast" opens the manager; "date-sim.rescan" reads the cast folder again;
       // "date-sim.look-<mood>" puts the agent on screen on that look ("date-sim.look-" the plain one).
       cx.spawn(async cx => {
@@ -851,8 +852,11 @@ export default class DateSim extends View {
     const near = (n, px) => typeof n.size?.px === "number" && Math.abs(n.size.px - px) <= 2;
     if (near(left, l) && near(right, r)) { this.sideAsked = null; return; }
     const key = `${l}|${r}`;
-    if (this.sideAsked === key) return;
-    this.sideAsked = key;
+    // Asked a moment ago: give it time. Asked longer ago and still not so: ask again. (2026-12-14:
+    // a resize asked for at a passing size, as while the window opens, could land after the check
+    // for the real size had passed, and the box stayed off-centre until the next resize.)
+    if (this.sideAsked?.key === key && Date.now() - this.sideAsked.at < VIEW_RETRY_MS) return;
+    this.sideAsked = { key, at: Date.now() };
     run("layout.resize", { id: "box-left", px: l });
     run("layout.resize", { id: "box-right", px: r });
   }
