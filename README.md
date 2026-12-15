@@ -43,5 +43,8 @@ built-in five.
 - Settings > Look has the theme's options: the default agent, a default model and effort for
   new Claude Code agents, the chat box size, the sidebar button, space marks and helpers.
 
+The dialogue font, [Departure Mono](https://departuremono.com) by Helena Zhang, ships in
+`mods/date-sim/fonts/` under the SIL Open Font License. Aa Text changes it.
+
 `RECIPE.md` describes the layout in full, for rebuilding or changing it.
 `tools/sync-from-herdr.cjs` refreshes this repo from a Herdr home, leaving out personal files.

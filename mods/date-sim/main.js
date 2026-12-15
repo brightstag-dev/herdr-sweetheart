@@ -368,16 +368,19 @@ const applyBoxColors = (pal, cx) => {
 const setPalette = (p, cx) => { setShared(PALETTE_KEY, JSON.stringify(p)); applyBoxColors(palette(p), cx); };
 
 // The dialogue's text: { family ("" = Herdr's UI font), size (px) }, picked in the "Aa Text" popup.
+// Default (nothing picked yet): Departure Mono 14 px, shipped in fonts/ with its OFL license, so
+// it works where it isn't installed (2026-12-14, at the person's request).
 const FONT_KEY = "date-sim.font";
+const DEFAULT_FONT = { family: "Departure Mono", size: 14 };
 const FONT_SIZES = [12, 13, 14, 15, 16, 17, 18, 20, 22, 24];
 const fontPref = () => {
   let v = {};
   try { const r = shared(FONT_KEY); v = typeof r === "string" ? JSON.parse(r) : {}; } catch { /* defaults */ }
-  return { family: typeof v.family === "string" ? v.family : "", size: FONT_SIZES.includes(v.size) ? v.size : 15 };
+  return { family: typeof v.family === "string" ? v.family : DEFAULT_FONT.family, size: FONT_SIZES.includes(v.size) ? v.size : DEFAULT_FONT.size };
 };
 const setFontPref = change => setShared(FONT_KEY, JSON.stringify({ ...fontPref(), ...change }));
 // Shown first in the picker when installed: easy to read at length, a few with some charm.
-const FONT_PICKS = ["Segoe UI", "Georgia", "Palatino Linotype", "Trebuchet MS", "Verdana", "Candara", "Corbel", "Comic Sans MS", "Segoe Print", "Cascadia Code"];
+const FONT_PICKS = ["Departure Mono", "Segoe UI", "Georgia", "Palatino Linotype", "Trebuchet MS", "Verdana", "Candara", "Corbel", "Comic Sans MS", "Segoe Print", "Cascadia Code"];
 // Set when the scene shows the dialogue again: the typing field then takes the keyboard back
 // from the hidden terminal (module scope is shared by the mod's copies).
 const dialogueFocus = { wanted: false };
@@ -2588,7 +2591,7 @@ export default class DateSim extends View {
         .on_click(() => setFontPref({ family: f }))
         .child(div().w(12).text_size(11).text_color("#e0559b").child(on ? "♥" : ""))
         .child(div().flex_1().min_w(0).truncate().text_size(14).text_color("#5a3a52").when(Boolean(f), el => el.font_family(f))
-          .child(f || "Default (Herdr's font)"));
+          .child(f || "Herdr's font"));
     };
     return v_flex().id("font-picker").size_full().bg("#fff7fb").p(10).gap(8)
       .child(h_flex().gap(8).items_center()

@@ -74,6 +74,8 @@ background `#b44d84`, foreground `#fff7fb`, accent `#ff7eb6`), font Geist Mono 4
   `/model <name>` or `/effort <level>` into the agent. The pills read the current values off the
   agent's screen, and its log, every 6 s.
 - **Aa Text** opens the text-size, colour-palette and font picker for the dialogue and the box.
+  The dialogue's default font is Departure Mono at 14 px, bundled in `mods/date-sim/fonts/`
+  (SIL Open Font License, `OFL-DepartureMono.txt`), so it needs no install.
 - **Hearts.** One, plus one for every two replies in this chat, up to five.
 - **Each finished reply** moves a folder character to its next look (mood).
 - **Notifications** use `sweet-toast`: Herdr's own "<agent> finished/needs you" toasts are closed
