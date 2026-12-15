@@ -2,15 +2,14 @@
 
 Your coding agents as visual-novel characters. Each agent stands in a sunlit classroom, and its
 conversation plays out as dialogue in a rose chat box. Faces along the top switch agents, a flip
-phone buzzes when someone replies, and hearts grow as you talk. All the art is original, and you
-can load your own characters.
+phone buzzes when someone replies, and hearts grow as you talk. The built-in art is original, and
+you can load your own characters.
 
 [![Sweetheart](preview.png)](media/sweetheart-sizzle.mp4)
 
 **▶ [Watch the 30-second tour](media/sweetheart-sizzle.mp4)**: moods that follow each reply,
 choice bubbles, the phone, the side panels, the drawer, the plain terminal, and importing a
-character. The screenshot and video use a cast loaded from the author's own character folder;
-those characters aren't included.
+character. The screenshot and video use the characters in `cast/`.
 
 ## Install
 
@@ -38,6 +37,10 @@ Open **♥ Cast**, then **Load folder…**. Each character is a folder holding `
 `icon.png`, with an optional `background.png` and `card_<mood>.png` / `icon_<mood>.png` pairs
 for moods. All the images are the same 16:9 size. **Restore default cast** brings back the
 built-in five.
+
+`cast/` holds the characters from the screenshot and video, fan versions of characters from
+Doki Doki Literature Club (`cast/DDLC`) and The Lord of the Rings (`cast/LOTR`), each with all
+nine moods. Load `cast`, or just one of those folders, with **Load folder…**.
 
 ### Make characters with the dating-sim skill
 
