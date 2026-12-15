@@ -12,7 +12,8 @@ import { cardTheme, cardBackdrop, inCard, cardTag } from "./sweet-card.js";
 const POLL_MS = 5 * 60 * 1000;
 const TICK_MS = 60 * 1000;
 // usage.js beside this file, in whichever Herdr home is running (HERDR_APP_HOME or the default).
-const helper = () => `require(${JSON.stringify(`${appHome()}/mods/usage/usage.js`)})`;
+// Single quotes and forward slashes only: double quotes in a node -e argument don't survive Windows' command line.
+const helper = () => `require('${`${appHome()}/mods/usage/usage.js`.replace(/\\/g, "/").replace(/'/g, "\\'")}')`;
 
 const pctColor = (t, p) => (p >= 90 ? t.ansi1 : p >= 70 ? t.blocked : t.ansi2);
 
