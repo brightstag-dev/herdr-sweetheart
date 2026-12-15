@@ -370,7 +370,7 @@
                                       }
                                     }
                                   ],
-                                  "active": "dialogue",
+                                  "active": "main",
                                   "size": {
                                     "weight": 1
                                   }
@@ -636,5 +636,6 @@
   "link_handlers": [
     "date-sim"
   ],
-  "toast": "sweet-toast"
+  "toast": "sweet-toast",
+  "preview": "layouts/sweetheart.png"
 }
