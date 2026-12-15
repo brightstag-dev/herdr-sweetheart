@@ -8,3 +8,5 @@ jsconfig.json
 usage-cache.json
 usage-config.json
 *.bak
+# The dating-sim skill's characters, made where it runs
+skills/dating-sim/output/

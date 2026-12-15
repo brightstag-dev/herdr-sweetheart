@@ -39,6 +39,28 @@ Open **♥ Cast**, then **Load folder…**. Each character is a folder holding `
 for moods. All the images are the same 16:9 size. **Restore default cast** brings back the
 built-in five.
 
+### Make characters with the dating-sim skill
+
+`skills/dating-sim` is a [Codex](https://developers.openai.com/codex) skill that draws a whole
+character in that shape, from a text description or one reference picture: a scene, the
+background without the character, a cut-out card, nine moods (happy, smirking, embarrassed,
+surprised, seductive, worried, sad, thinking, proud) and a round face icon for each. It uses
+Codex's own image generation, so it needs no API key, and it doesn't work in agents that can't
+make images.
+
+1. Copy `skills/dating-sim` to `~/.codex/skills/dating-sim`. Its helper needs Python 3 and
+   Pillow (`pip install -r requirements.txt`).
+2. Ask Codex, for example:
+   > Create a dating sim character: a cheerful librarian with round glasses and a cardigan
+
+   or give it a picture and ask for a dating sim character from it. It makes one picture at a
+   time, checks each, and saves the character in its own folder under `output/`.
+3. In Sweetheart, open **♥ Cast**, **Load folder…**, and choose that `output` folder. Every
+   character in it is loaded.
+
+The same skill can fill in a character's missing moods ("fix my dating sim characters in
+<folder>") or redraw all of its moods ("regenerate the moods for <folder>").
+
 ## Good to know
 
 - The mods run `hc`, `node`, `git` and, on Windows, PowerShell. The Usage panel reads your
@@ -52,4 +74,5 @@ The dialogue font, [Departure Mono](https://departuremono.com) by Helena Zhang, 
 `mods/date-sim/fonts/` under the SIL Open Font License. Aa Text changes it.
 
 `RECIPE.md` describes the layout in full, for rebuilding or changing it.
-`tools/sync-from-herdr.cjs` refreshes this repo from a Herdr home, leaving out personal files.
+`tools/sync-from-herdr.cjs` refreshes this repo from a Herdr home (and the skill from Codex),
+leaving out personal files.

@@ -2,6 +2,10 @@
 //
 //   node tools/sync-from-herdr.cjs [herdr home]
 //
+// It also refreshes skills/dating-sim from the Codex skill (~/.codex/skills/dating-sim, or
+// $CODEX_HOME/skills/dating-sim) when that is installed: only SKILL.md, requirements.txt and
+// scripts/pipeline.py, never its bundled Pillow or the characters in its output folder.
+//
 // The home defaults to $HERDR_APP_HOME, else ~/.config/herdr-app. It replaces layouts/, mods/,
 // themes/ and backgrounds/ here; RECIPE.md, README.md and preview.png stay as they are.
 // Left out: each mod's dot-folders (.cast holds your characters and the paths of your agents'
@@ -48,6 +52,16 @@ fs.mkdirSync(path.join(OUT, "themes"), { recursive: true });
 for (const t of THEMES) fs.copyFileSync(path.join(HOME, "themes", `${t}.json`), path.join(OUT, "themes", `${t}.json`));
 copyDir(path.join(HOME, "backgrounds", "sweetheart"), path.join(OUT, "backgrounds", "sweetheart"));
 
+const SKILL = path.join(process.env.CODEX_HOME ?? path.join(os.homedir(), ".codex"), "skills", "dating-sim");
+const SKILL_FILES = ["SKILL.md", "requirements.txt", path.join("scripts", "pipeline.py")];
+if (SKILL_FILES.every(f => fs.existsSync(path.join(SKILL, f)))) {
+  for (const f of SKILL_FILES) {
+    const to = path.join(OUT, "skills", "dating-sim", f);
+    fs.mkdirSync(path.dirname(to), { recursive: true });
+    fs.copyFileSync(path.join(SKILL, f), to);
+  }
+} else console.log(`No Codex dating-sim skill at ${SKILL}: skills/dating-sim left as it is`);
+
 // Anything that names this machine or its person would be a leak: list it rather than ship it quietly.
 const user = os.userInfo().username;
 const words = [user, os.homedir().replace(/\\/g, "/"), os.homedir()].filter(w => w && w.length > 2);
@@ -56,7 +70,7 @@ const hits = [];
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
     const p = path.join(dir, e.name);
     if (e.isDirectory()) { if (e.name !== ".git") scan(p); continue; }
-    if (!/\.(js|cjs|json|md|svg|ps1|txt)$/.test(e.name) || p === __filename) continue;
+    if (!/\.(js|cjs|json|md|svg|ps1|txt|py)$/.test(e.name) || p === __filename) continue;
     const text = fs.readFileSync(p, "utf8");
     for (const w of words) if (text.toLowerCase().includes(w.toLowerCase())) hits.push(`${path.relative(OUT, p)}: "${w}"`);
   }
